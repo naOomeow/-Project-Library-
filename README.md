@@ -1,9 +1,39 @@
 # -Project-Library-
 
-PHASE ONE
-1.All books must be stored in an Array
-2.They will be objects
-3.need a constructor for books
-4.function outside the constructor that can take some arguments, create a book from those arguments, and store the new book object into an array
-5. All books should have unique ID. crypto.randomUUID().
+# PROJECT LIBRARY
 
+A library that allows, to input Book Data in a form. 
+This Book will be saved with a unique ID.
+
+
+| N.  | TASK                                               | Status |
+| --- | -------------------------------------------------- | ------ |
+| 1   | Git repository and skeleton HTML/CSS/JS.           | X      |
+| 2   | Book constructor, array and separate add function. | X      |
+| 3   | Function to display books on the page.             |        |
+| 4   | New Book button and form.                          |        |
+| 5   | Remove button for individual books.                |        |
+| 6   | Toggle read status using a Book prototype function |        |
+
+
+## id
+`crypto.randomUUID()` used for generating random id for each object.
+
+## Display books
+Either a card or Table
+But the books should be saved in the Array.
+
+## New Book
+A button that brings up a form to add
+`author, title, year, number of pages` as a book
+to the library
+
+## Remove Book
+use `id` to remove the book object from array. 
+using `data-attributes`.
+
+## Read status
+Use Prototypes to toggle read status
+
+
+# No persistant Storage.
