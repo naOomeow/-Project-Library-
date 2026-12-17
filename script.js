@@ -35,6 +35,7 @@ const gridContainer = document.querySelector(`.grid-container`);
 const addButton = document.querySelector(`#add-book`);
 const formBox = document.querySelector(`#form`);
 const submitBtn = document.querySelector(`#submit`);
+const closeBtn = document.querySelector(`#close`);
 //creates a grid item and applies it to the grid
 function createGridItem() {
     const gridItem = document.createElement(`div`);
@@ -43,13 +44,26 @@ function createGridItem() {
 }
 
 //form
-function form() {
-    formBox.removeAttribute(`class`);
-    formBox.setAttribute(`class`, `showform`);
-    createGridItem();
+function dialogue_form() {
+    formBox.showModal();
 }
 
 addButton.addEventListener(`click`, function (event) {
     event.preventDefault();
-    form();
+    dialogue_form();
+});
+
+
+closeBtn.addEventListener(`click`, function (event) {
+    event.preventDefault();
+    formBox.close()
+});
+
+//might use this
+let libraryItems = myLibrary.length;
+console.log(libraryItems);
+
+submitBtn.addEventListener(`click`, function (event) {
+    event.preventDefault();
+    formBox.close();
 });
