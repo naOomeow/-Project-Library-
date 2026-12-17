@@ -4,9 +4,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library</title>
+    <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-<body>
+<body >
+    <header>
+        <div id="parent-logo">Logo</div>
+        <div id="parent-addBook"><button id="add-book"> Add Book </button></div>
+        <div id="parent-search">
+            <input type="text" name="search_query" placeholder="Search..." id="input">
+        </div>
+        <div id="parent-links">
+            <div class="header-links"> <a href=""> Home </a> </div>
+            <div class="header-links"> <a href="">More</a> </div>
+            <div class="header-links">  <a href="">About</a> </div>
+        </div>
+    </header>
+    <main>
+    <div class="grid-container">
+        <div class="grid-item">1</div>
+    </div>
+
+    <div id="form" class="hideform">
+
+        <h1>Enter Details</h1>
+        <div>
+            <form action="">
+            <div>
+            <div>
+                <label for="name">Name</label>
+                <input type="text" name="author" id="name" required>
+            </div>
+                <div class="spacer"></div>
+            <div>
+                <label for="author">Author</label>
+                <input type="text" name="author" id="author">
+            </div>
+            </div>
+            <div>
+            <div>
+                <label for="year"> Year </label>
+                <input type="date" name="year" id="year">
+            </div>
+            <div class="spacer"></div>
+            <div>
+                <label for="pages">Pages</label>
+                <input type="number" name="pages" id="pages" min="0">
+            </div>
+            </div>
+            <div>
+                <button id="submit">Submit</button>
+            </div>
+        </form>
+        </div>
+
+    </div>
     
+    </main>
+    <footer>
+
+    </footer>
 </body>
 </html>

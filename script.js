@@ -29,3 +29,27 @@ addBookToLibrary('Book', 'Auth', 1012, 10);
 addBookToLibrary('dook', 'Authe', 1112, 230);
 
 console.log(myLibrary);
+
+//Display Book on PAGE
+const gridContainer = document.querySelector(`.grid-container`);
+const addButton = document.querySelector(`#add-book`);
+const formBox = document.querySelector(`#form`);
+const submitBtn = document.querySelector(`#submit`);
+//creates a grid item and applies it to the grid
+function createGridItem() {
+    const gridItem = document.createElement(`div`);
+    gridItem.classList.add(`grid-item`);
+    gridContainer.appendChild(gridItem);
+}
+
+//form
+function form() {
+    formBox.removeAttribute(`class`);
+    formBox.setAttribute(`class`, `showform`);
+    createGridItem();
+}
+
+addButton.addEventListener(`click`, function (event) {
+    event.preventDefault();
+    form();
+});
