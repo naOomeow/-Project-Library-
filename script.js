@@ -6,8 +6,7 @@
 */
 
 const myLibrary = []; //Where the objects will be saved
-let libraryItems = myLibrary.length
-console.log(libraryItems);
+
 
 //Book COnstructor
 function ID() {
@@ -23,8 +22,7 @@ function Book(name, author, year, pages) {
 };
 
 function addBookToLibrary(name, author, year, pages) {
-    const book = new Book(name, author, year, pages);
-    myLibrary.push(book);
+    myLibrary.push(new Book(name, author, year, pages));
 }
 
 // addBookToLibrary('Book', 'Auth', 1012, 10);
@@ -39,10 +37,16 @@ const formBox = document.querySelector(`#form`);
 const submitBtn = document.querySelector(`#submit`);
 const closeBtn = document.querySelector(`#close`);
 //creates a grid item and applies it to the grid
+function elementcreate(elemnt) {
+    return document.createElement(elemnt);
+}
 function createGridItem() {
     const gridItem = document.createElement(`div`);
     gridItem.classList.add(`grid-item`);
     gridContainer.appendChild(gridItem);
+    const name = document.createElement(`p`);
+    name.textContent = ``;
+    gridItem.appendChild(name);
 }
 
 //form
@@ -78,7 +82,9 @@ function getValues_AddBook() { //get values and make book
 
 
 function DisplayUpdate() {
-    for (let i = 0; i < libraryItems + 1; i++){
+    let libraryItems = myLibrary.length
+    console.log(libraryItems);
+    for (let i = 0; i < libraryItems ; i++){
         createGridItem();
     };
 };
@@ -86,7 +92,6 @@ function DisplayUpdate() {
 submitBtn.addEventListener(`click`, function (event) {
     event.preventDefault();
     getValues_AddBook();
-    console.log(libraryItems);
     formBox.close();
     DisplayUpdate()
     console.log(myLibrary);
