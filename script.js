@@ -93,6 +93,6 @@ submitBtn.addEventListener(`click`, function (event) {
     event.preventDefault();
     getValues_AddBook();
     formBox.close();
-    DisplayUpdate()
+    DisplayUpdate();
     console.log(myLibrary);
 });
