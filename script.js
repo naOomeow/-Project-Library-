@@ -5,7 +5,7 @@
 
 */
 
-const myLibrary = []; //Where the objects will be saved
+let myLibrary = []; //Where the objects will be saved
 
 
 function Book(name, author, year, pages, comment) {
@@ -22,7 +22,6 @@ function createBook(name, author, year, pages, comment) {
     myLibrary.push(newBook);
 }
 
-console.log(myLibrary);
 
 //Display Book on PAGE
 const gridContainer = document.querySelector(`.grid-container`);
@@ -36,6 +35,8 @@ const closeBtn = document.querySelector(`#close`);
 function createCard(book) {
     const card = document.createElement(`div`);
     card.classList.add(`grid-item`);
+    card.dataset.bookId = book.id;
+    let id = book.id;
 
     const name = document.createElement(`h3`);
     name.textContent = book.name;
@@ -51,13 +52,23 @@ function createCard(book) {
     const pages = document.createElement(`p`);
     pages.textContent = book.pages;
     card.appendChild(pages);
- 
+
     const comment = document.createElement(`p`);
     comment.textContent = book.comment;
     comment.classList.add(`commentBox`);
     card.appendChild(comment);
 
-        
+
+    const delBtn = document.createElement(`button`);
+    delBtn.textContent = "Delete";
+    delBtn.classList.add(`delBtn`);
+    delBtn.addEventListener(`click`, () => {
+        myLibrary = myLibrary.filter((book) => book.id !== id);
+        console.log(newL);
+        DisplayUpdate();
+    });
+    card.appendChild(delBtn);
+    
     gridContainer.appendChild(card);
 }
 
@@ -117,3 +128,4 @@ submitBtn.addEventListener(`click`, function (event) {
 
 createBook("Dune", "Unknown", 1983, 345, "This is it");
 DisplayUpdate();
+console.log(myLibrary);
