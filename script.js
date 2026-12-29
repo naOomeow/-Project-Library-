@@ -8,25 +8,19 @@
 const myLibrary = []; //Where the objects will be saved
 
 
-//Book COnstructor
-function ID() {
-    return crypto.randomUUID();
-}
-
-function Book(name, author, year, pages) {
+function Book(name, author, year, pages, comment) {
     this.name = name;
     this.author = author;
     this.year = year;
     this.pages = pages;
-    this.ID = ID(); 
-};
-
-function addBookToLibrary(name, author, year, pages) {
-    myLibrary.push(new Book(name, author, year, pages));
+    this.comment = comment;
+    this.id = crypto.randomUUID(); 
 }
 
-// addBookToLibrary('Book', 'Auth', 1012, 10);
-// addBookToLibrary('dook', 'Authe', 1112, 230);
+function createBook(name, author, year, pages, comment) {
+    let newBook = new Book(name, author, year, pages, comment);
+    myLibrary.push(newBook);
+}
 
 console.log(myLibrary);
 
@@ -34,19 +28,37 @@ console.log(myLibrary);
 const gridContainer = document.querySelector(`.grid-container`);
 const addButton = document.querySelector(`#add-book`);
 const formBox = document.querySelector(`#form`);
+const formInputs = document.querySelector(`#formFill`);
 const submitBtn = document.querySelector(`#submit`);
 const closeBtn = document.querySelector(`#close`);
-//creates a grid item and applies it to the grid
-function elementcreate(elemnt) {
-    return document.createElement(elemnt);
-}
-function createGridItem() {
-    const gridItem = document.createElement(`div`);
-    gridItem.classList.add(`grid-item`);
-    gridContainer.appendChild(gridItem);
-    const name = document.createElement(`p`);
-    name.textContent = ``;
-    gridItem.appendChild(name);
+
+
+function createCard(book) {
+    const card = document.createElement(`div`);
+    card.classList.add(`grid-item`);
+
+    const name = document.createElement(`h3`);
+    name.textContent = book.name;
+    card.appendChild(name);
+    const author = document.createElement(`p`);
+    author.textContent = book.author;
+    card.appendChild(author);
+    
+    const year = document.createElement(`p`);
+    year.textContent = book.year;
+    card.appendChild(year);
+
+    const pages = document.createElement(`p`);
+    pages.textContent = book.pages;
+    card.appendChild(pages);
+ 
+    const comment = document.createElement(`p`);
+    comment.textContent = book.comment;
+    comment.classList.add(`commentBox`);
+    card.appendChild(comment);
+
+        
+    gridContainer.appendChild(card);
 }
 
 //form
@@ -65,34 +77,43 @@ closeBtn.addEventListener(`click`, function (event) {
     formBox.close()
 });
 
-//might use this
 
 let bookAuthor = document.querySelector(`#author`);
 let bookName = document.querySelector(`#name`);
 let bookYear = document.querySelector(`#year`);
 let bookPages = document.querySelector(`#pages`);
-
-function getValues_AddBook() { //get values and make book
-    let name = bookName.value;
-    let author = bookAuthor.value;
-    let year = bookYear.value;
-    let pages = bookPages.value;
-    addBookToLibrary(name, author, year, pages);
-};
-
+let bookComment = document.querySelector(`#comment`);
 
 function DisplayUpdate() {
-    let libraryItems = myLibrary.length
-    console.log(libraryItems);
-    for (let i = 0; i < libraryItems ; i++){
-        createGridItem();
-    };
+    gridContainer.innerHTML = "";
+    for (let i = 0; i < myLibrary.length; i++){
+        createCard(myLibrary[i]);
+    }
 };
 
 submitBtn.addEventListener(`click`, function (event) {
     event.preventDefault();
-    getValues_AddBook();
-    formBox.close();
+    let author = bookAuthor.value;
+    let name = bookName.value;
+    let year = bookYear.value;
+    let pages = bookPages.value;
+    let comment = bookComment.value;
+    if ( name === null || name === "") {
+        alert("Please enter title!");
+        return;
+    } else if (author === null || author === "") {
+        alert("Please enter author!");
+        return;
+    }else if (year === null || year === "") {
+        alert("Please enter book year!");
+        return;
+    }
+    createBook(name, author, year, pages, comment);
+    formInputs.reset();
     DisplayUpdate();
+    formBox.close();
     console.log(myLibrary);
 });
+
+createBook("Dune", "Unknown", 1983, 345, "This is it");
+DisplayUpdate();
