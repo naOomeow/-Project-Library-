@@ -8,17 +8,26 @@
 let myLibrary = []; //Where the objects will be saved
 
 
-function Book(name, author, year, pages, comment) {
+function Book(name, author, year, pages, comment, read = false) {
     this.name = name;
     this.author = author;
     this.year = year;
     this.pages = pages;
     this.comment = comment;
+    this.read = read;
     this.id = crypto.randomUUID(); 
 }
 
-function createBook(name, author, year, pages, comment) {
-    let newBook = new Book(name, author, year, pages, comment);
+function toggleRead() {
+    this.classList.add(`read`);
+}
+
+Book.prototype.toggleRead = function () {
+    this.read = !this.read;
+}
+
+function createBook(name, author, year, pages, comment, read) {
+    let newBook = new Book(name, author, year, pages, comment, read);
     myLibrary.push(newBook);
 }
 
@@ -41,6 +50,7 @@ function createCard(book) {
     const name = document.createElement(`h3`);
     name.textContent = book.name;
     card.appendChild(name);
+
     const author = document.createElement(`p`);
     author.textContent = book.author;
     card.appendChild(author);
@@ -64,11 +74,28 @@ function createCard(book) {
     delBtn.classList.add(`delBtn`);
     delBtn.addEventListener(`click`, () => {
         myLibrary = myLibrary.filter((book) => book.id !== id);
-        console.log(newL);
         DisplayUpdate();
     });
     card.appendChild(delBtn);
     
+    const readBtn = document.createElement("button");
+    readBtn.classList.add("readButton");
+
+    function updateReadButton() {
+        readBtn.textContent = book.read ? "Mark as unread" : "Mark as read";
+    }
+
+    updateReadButton();
+
+    readBtn.addEventListener("click", (e) => {
+        book.toggleRead();
+        e.target.closest(`.grid-item`).classList.toggle("read", book.read);
+        updateReadButton();
+    });
+
+    card.appendChild(readBtn);
+
+
     gridContainer.appendChild(card);
 }
 
@@ -126,6 +153,9 @@ submitBtn.addEventListener(`click`, function (event) {
     console.log(myLibrary);
 });
 
-createBook("Dune", "Unknown", 1983, 345, "This is it");
+createBook("Dune", "Unknown", 3043, 335, "This is it", true);
+createBook("Chune", "Unknown", 1583, 445, "This is not it", false);
+createBook("Dune", "Croom", 1483, 345, "Lorem ipsum dolor set amet", true);
 DisplayUpdate();
 console.log(myLibrary);
+console.log(Object.getPrototypeOf(Book));   
